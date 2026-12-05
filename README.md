@@ -23,10 +23,8 @@ Superslice is a slicing API for 3D print quotes: send a model and get print time
 
 Requires Go 1.21 or newer. No dependencies outside the standard library.
 
-The package is not yet published to the Go module proxy index (pkg.go.dev). Install it straight from GitHub:
-
 ```sh
-go get github.com/superslice-co/superslice-go@v0.1.0
+go get github.com/superslice-co/superslice-go
 ```
 
 ## Quickstart
