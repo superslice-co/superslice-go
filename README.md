@@ -118,6 +118,7 @@ case errors.As(err, &api):
 | `PermissionError` | 403 |
 | `NotFoundError` | 404 |
 | `ConflictError` | 409 |
+| `RetiredError` | 410 |
 | `InvalidRequestError` | 400, 413 |
 | `RateLimitError` | 429 |
 | `ServerError` | 5xx |

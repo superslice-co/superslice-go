@@ -52,6 +52,9 @@ type (
 	InvalidRequestError struct{ *APIError } // 400, 413
 	PlanLimitError      struct{ *APIError } // 402
 	ServerError         struct{ *APIError } // 5xx
+
+	// RetiredError is 410: the slicer version named, or every version the organisation picked, has retired. Pick a newer version.
+	RetiredError struct{ *APIError }
 )
 
 func (e *AuthenticationError) Unwrap() error { return e.APIError }
@@ -61,6 +64,7 @@ func (e *ConflictError) Unwrap() error       { return e.APIError }
 func (e *RateLimitError) Unwrap() error      { return e.APIError }
 func (e *InvalidRequestError) Unwrap() error { return e.APIError }
 func (e *PlanLimitError) Unwrap() error      { return e.APIError }
+func (e *RetiredError) Unwrap() error        { return e.APIError }
 func (e *ServerError) Unwrap() error         { return e.APIError }
 
 // ConnectionError means the request never got a response.
@@ -111,6 +115,8 @@ func newAPIError(status int, h http.Header, body []byte) error {
 		return &NotFoundError{base}
 	case status == 409:
 		return &ConflictError{base}
+	case status == 410:
+		return &RetiredError{base}
 	case status == 429:
 		return &RateLimitError{base}
 	case status == 400 || status == 413:

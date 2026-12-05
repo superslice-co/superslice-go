@@ -178,6 +178,7 @@ func TestErrorMapping(t *testing.T) {
 	}{
 		{401, func(e error) bool { var x *AuthenticationError; return errors.As(e, &x) }},
 		{402, func(e error) bool { var x *PlanLimitError; return errors.As(e, &x) }},
+		{410, func(e error) bool { var x *RetiredError; return errors.As(e, &x) }},
 		{403, func(e error) bool { var x *PermissionError; return errors.As(e, &x) }},
 		{404, func(e error) bool { var x *NotFoundError; return errors.As(e, &x) }},
 		{409, func(e error) bool { var x *ConflictError; return errors.As(e, &x) }},
