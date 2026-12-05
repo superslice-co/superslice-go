@@ -174,6 +174,17 @@ client.Pricing.Set(ctx, superslice.PricingInput{...})
 client.Pricing.Delete(ctx)
 client.Slicers.List(ctx)
 client.Slicers.Update(ctx, superslice.SlicerBambuStudio, superslice.SlicerUpdate{Mode: "latest"})
+
+// pin app versions: follow new presets on one, stay on fixed presets on another
+client.Slicers.Update(ctx, superslice.SlicerBambuStudio, superslice.SlicerUpdate{
+	Mode: "pick",
+	Versions: []superslice.SlicerVersionChoice{
+		{AppVersion: "02.09.01.70", Presets: "latest"},
+		{AppVersion: "02.08.00.67", Presets: "02.08.00.60"},
+	},
+})
+
+client.Engines.ListAll(ctx) // also retired releases, with dates and the vendor's change notes
 ```
 
 Unknown fields the API adds later are ignored, so older versions of this library keep working.

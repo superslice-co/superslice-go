@@ -35,6 +35,13 @@ func (e *EnginesService) List(ctx context.Context) ([]Engine, error) {
 	return out.Data, err
 }
 
+// ListAll also returns retired releases, for a changelog.
+func (e *EnginesService) ListAll(ctx context.Context) ([]Engine, error) {
+	var out struct{ Data []Engine }
+	err := e.c.getJSON(ctx, "/v1/engines", url.Values{"status": {"all"}}, &out)
+	return out.Data, err
+}
+
 func (e *EnginesService) Printers(ctx context.Context, release string) ([]Printer, error) {
 	var out struct{ Data []Printer }
 	err := e.c.getJSON(ctx, "/v1/engines/"+esc(release)+"/printers", nil, &out)
@@ -152,7 +159,7 @@ func (s *SlicersService) List(ctx context.Context) ([]Slicer, error) {
 	return out.Data, err
 }
 
-// Update sets the mode for one slicer: off, latest or pick (with EngineReleases).
+// Update sets the mode for one slicer: off, latest or pick (with Versions).
 func (s *SlicersService) Update(ctx context.Context, slicer string, u SlicerUpdate) (*Slicer, error) {
 	var out Slicer
 	if err := s.c.sendJSON(ctx, http.MethodPut, "/v1/slicers/"+esc(slicer), u, &out); err != nil {

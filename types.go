@@ -231,10 +231,14 @@ type Engine struct {
 	Slicer     string         `json:"slicer"`
 	Version    string         `json:"version"`
 	Profiles   string         `json:"profiles"`
-	Status     string         `json:"status"` // active or deprecated
+	Status     string         `json:"status"` // active, deprecated or retired
 	Supports   EngineSupports `json:"supports"`
 	ReleasedAt *time.Time     `json:"released_at"`
-	RetiresAt  *time.Time     `json:"retires_at"`
+	// AppReleasedAt is when this app version came out. Releases sort by it, newest first.
+	AppReleasedAt *time.Time `json:"app_released_at"`
+	RetiresAt     *time.Time `json:"retires_at"`
+	// Notes are the vendor's change notes for this release.
+	Notes *string `json:"notes"`
 }
 
 type EngineSupports struct {
@@ -341,16 +345,32 @@ type PricingVariationInput struct {
 
 // Slicer is your org's setting for one slicer.
 type Slicer struct {
-	Slicer               string   `json:"slicer"`
-	Mode                 string   `json:"mode"` // off, latest or pick
-	EngineReleases       []string `json:"engine_releases"`
-	DefaultEngineRelease *string  `json:"default_engine_release"`
+	Slicer               string          `json:"slicer"`
+	Mode                 string          `json:"mode"` // off, latest or pick
+	EngineReleases       []string        `json:"engine_releases"`
+	DefaultEngineRelease *string         `json:"default_engine_release"`
+	Versions             []SlicerVersion `json:"versions"`
 }
 
-// SlicerUpdate is the body of Slicers.Update. EngineReleases is needed for mode "pick".
+// SlicerVersion is one app version picked in mode "pick".
+type SlicerVersion struct {
+	AppVersion string `json:"app_version"`
+	// Presets is "latest", or the preset version this app version stays on.
+	Presets string `json:"presets"`
+	// EngineRelease is the release it resolves to now, nil if none is available.
+	EngineRelease *string `json:"engine_release"`
+}
+
+// SlicerUpdate is the body of Slicers.Update. Versions is needed for mode "pick".
 type SlicerUpdate struct {
-	Mode           string   `json:"mode"`
-	EngineReleases []string `json:"engine_releases,omitempty"`
+	Mode     string                `json:"mode"`
+	Versions []SlicerVersionChoice `json:"versions,omitempty"`
+}
+
+// SlicerVersionChoice picks one app version. Presets is "latest" (the default when empty) or a preset version.
+type SlicerVersionChoice struct {
+	AppVersion string `json:"app_version"`
+	Presets    string `json:"presets,omitempty"`
 }
 
 var errNoModel = errors.New("superslice: give the model as File, FilePath or Model")
