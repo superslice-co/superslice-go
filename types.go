@@ -311,13 +311,18 @@ type PricingLine struct {
 	Variations []PricingVariation `json:"variations"`
 }
 
+// PricingVariation is a different amount for a line when a slice matches it; the first match wins.
+// Kind is filament, machine or process (Slicer and Preset), supports (Value "on" or "off"),
+// setting (Slicer, Key and Value) or metadata (Key and Value).
 type PricingVariation struct {
-	Kind         string  `json:"kind"` // filament or machine
+	Kind         string  `json:"kind"`
 	Slicer       string  `json:"slicer"`
 	Amount       string  `json:"amount"`
 	Preset       string  `json:"preset"`
 	PresetID     *string `json:"preset_id"`
 	PresetStatus *string `json:"preset_status"`
+	Key          string  `json:"key"`
+	Value        string  `json:"value"`
 }
 
 // PricingInput is the body of Pricing.Set. Amounts are decimal strings in major units.
@@ -335,12 +340,15 @@ type PricingLineInput struct {
 	Variations []PricingVariationInput `json:"variations"`
 }
 
+// PricingVariationInput sets one variation; fill the fields its Kind uses, as on PricingVariation.
 type PricingVariationInput struct {
 	Kind     string `json:"kind"`
-	Slicer   string `json:"slicer"`
+	Slicer   string `json:"slicer,omitempty"`
 	Amount   string `json:"amount"`
 	Preset   string `json:"preset,omitempty"`
 	PresetID string `json:"preset_id,omitempty"`
+	Key      string `json:"key,omitempty"`
+	Value    string `json:"value,omitempty"`
 }
 
 // Slicer is your org's setting for one slicer.
