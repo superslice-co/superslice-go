@@ -88,6 +88,8 @@ type SliceParams struct {
 	Filament      PresetRef         `json:"filament"`
 	ModelSettings string            `json:"model_settings,omitempty"` // preset, model or both
 	PlateType     string            `json:"plate_type,omitempty"`
+	Scale         float64           `json:"scale,omitempty"`  // percent, 10 to 1000; not on creality-print
+	Orient        bool              `json:"orient,omitempty"` // bambu-studio and elegoo-slicer only
 	Supports      *Supports         `json:"supports,omitempty"`
 	Overrides     map[string]string `json:"overrides,omitempty"`
 	CallbackURL   string            `json:"callback_url,omitempty"`
@@ -108,6 +110,8 @@ type Slice struct {
 	Engine         SliceEngine       `json:"engine"`
 	Preset         SlicePreset       `json:"preset"`
 	Overrides      map[string]string `json:"overrides"`
+	Scale          *float64          `json:"scale"` // nil when sliced as uploaded
+	Orient         bool              `json:"orient"`
 	Result         *SliceResult      `json:"result"`
 	Error          *SliceError       `json:"error"`
 	Price          *Price            `json:"price"`

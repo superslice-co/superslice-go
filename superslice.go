@@ -20,7 +20,7 @@ import (
 )
 
 // Version is the library version, sent in the User-Agent header.
-const Version = "1.1.2"
+const Version = "1.1.3"
 
 // DefaultBaseURL is the production API.
 const DefaultBaseURL = "https://api.superslice.co"
