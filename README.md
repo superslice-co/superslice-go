@@ -42,7 +42,7 @@ import (
 
 func main() {
 	ctx := context.Background()
-	client := superslice.NewClient(superslice.WithAPIKey("ss_live_...")) // or set SUPERSLICE_API_KEY
+	client := superslice.NewClient(superslice.WithAPIKey("sk_live_...")) // or set SUPERSLICE_API_KEY
 
 	slice, err := client.Slices.Create(ctx, &superslice.SliceParams{
 		Slicer:    superslice.SlicerBambuStudio,
@@ -71,7 +71,7 @@ func main() {
 }
 ```
 
-Pass the model as `FilePath`, as `File` (any `io.Reader`, with `Filename`), or as `Model: &superslice.ModelRef{ID: "mdl_..."}` or `Model: &superslice.ModelRef{SourceURL: "https://..."}`. The first two send a multipart upload; the file is read into memory so a retry can resend it. Use `superslice.PresetID("pst_...")` instead of `PresetName` for a preset you uploaded.
+Pass the model as `FilePath`, as `File` (any `io.Reader`, with `Filename`), or as `Model: &superslice.ModelRef{ID: "mdl_..."}` or `Model: &superslice.ModelRef{SourceURL: "https://..."}`. The first two send a multipart upload; the file is read into memory so a retry can resend it. Use `superslice.PresetID("pst_...")` instead of `PresetName` for a partner preset.
 
 Money is always an integer in minor units (`TotalMinor`), never a float.
 
@@ -93,7 +93,7 @@ Release names with `@` and `+` are URL-encoded for you. Which releases your org 
 slice, err := client.Slices.Create(ctx, params, superslice.WithIdempotencyKey("order-1234"))
 ```
 
-Repeating a key returns the same slice. The same key with a different body returns a `*ConflictError` (`idempotency_conflict`).
+Repeating an idempotency key returns the same slice. The same idempotency key with a different body returns a `*ConflictError` (`idempotency_conflict`).
 
 ## Errors
 
@@ -133,7 +133,9 @@ case errors.As(err, &api):
 - `GET`, `PUT`, `PATCH` and `DELETE` retry freely, up to `WithMaxRetries` times (default 2).
 - A `POST` is retried only when you passed an idempotency key, because a retry could otherwise slice twice.
 
-## Webhooks
+## Callbacks
+
+The library calls them webhooks, so the code is in `client.Webhooks`.
 
 Verify the raw request body, before parsing it:
 
@@ -176,7 +178,7 @@ client.Pricing.Delete(ctx)
 client.Slicers.List(ctx)
 client.Slicers.Update(ctx, superslice.SlicerBambuStudio, superslice.SlicerUpdate{Mode: "latest"})
 
-// pin app versions: follow new presets on one, stay on fixed presets on another
+// choose slicer versions: follow new preset versions on one, stay on a fixed preset version on another
 client.Slicers.Update(ctx, superslice.SlicerBambuStudio, superslice.SlicerUpdate{
 	Mode: "pick",
 	Versions: []superslice.SlicerVersionChoice{
