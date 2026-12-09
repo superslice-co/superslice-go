@@ -12,6 +12,7 @@ const (
 	SlicerBambuStudio   = "bambu-studio"
 	SlicerCrealityPrint = "creality-print"
 	SlicerElegooSlicer  = "elegoo-slicer"
+	SlicerOrcaSlicer    = "orca-slicer"
 	SlicerPrusaSlicer   = "prusa-slicer"
 )
 
@@ -89,7 +90,7 @@ type SliceParams struct {
 	ModelSettings string            `json:"model_settings,omitempty"` // preset, model or both
 	PlateType     string            `json:"plate_type,omitempty"`
 	Scale         float64           `json:"scale,omitempty"`  // percent, 10 to 1000; not on creality-print
-	Orient        bool              `json:"orient,omitempty"` // bambu-studio and elegoo-slicer only
+	Orient        bool              `json:"orient,omitempty"` // bambu-studio, elegoo-slicer and orca-slicer only
 	Supports      *Supports         `json:"supports,omitempty"`
 	Overrides     map[string]string `json:"overrides,omitempty"`
 	CallbackURL   string            `json:"callback_url,omitempty"`
@@ -251,6 +252,7 @@ type EngineSupports struct {
 
 type Printer struct {
 	Name            string    `json:"name"`
+	Vendor          string    `json:"vendor"`
 	PrinterModel    *string   `json:"printer_model"`
 	PlateTypes      *[]string `json:"plate_types"`
 	DefaultProcess  *string   `json:"default_process"`
